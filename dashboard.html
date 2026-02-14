@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Dashboard - SERVIMULTI LOGISTICS</title>
+<link rel="stylesheet" href="estilos.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<nav>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="declaraciones.html">Declaraciones</a>
+    <a href="cotizaciones.html">Cotizaciones</a>
+</nav>
+
+<h2>Dashboard General</h2>
+<canvas id="chartCombined" width="400" height="180"></canvas>
+
+<script>
+const declsJSON = localStorage.getItem("declarations");
+const allDeclarations = declsJSON ? JSON.parse(declsJSON) : [];
+
+const cotsJSON = localStorage.getItem("cotizaciones");
+const allCotizaciones = cotsJSON ? JSON.parse(cotsJSON) : [];
+
+const labels = ["Declaraciones","Cotizaciones"];
+const dataValues = [allDeclarations.length, allCotizaciones.length];
+
+new Chart(document.getElementById("chartCombined"), {
+    type: 'bar',
+    data: {
+        labels: labels,
+        datasets: [{
+            label: 'Totales',
+            data: dataValues,
+            backgroundColor: ["#15803D","#34D399"]
+        }]
+    }
+});
+</script>
+</body>
+</html>

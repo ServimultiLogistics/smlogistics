@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Declaraciones - SERVIMULTI LOGISTICS</title>
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+<nav>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="declaraciones.html">Declaraciones</a>
+    <a href="cotizaciones.html">Cotizaciones</a>
+</nav>
+
+<h2>Declaraciones</h2>
+
+<div class="form-box">
+    <input type="text" id="decCliente" placeholder="Cliente">
+    <input type="text" id="decCarga" placeholder="Carga">
+    <select id="decEstado">
+        <option>Aprobado</option>
+        <option>Proceso</option>
+        <option>Rechazado</option>
+    </select>
+    <button onclick="addDeclaration()">Agregar/Guardar</button>
+</div>
+
+<table id="declarationsTable">
+    <thead>
+        <tr><th>ID</th><th>Cliente</th><th>Carga</th><th>Estado</th><th>Acciones</th></tr>
+    </thead>
+    <tbody></tbody>
+</table>
+
+<script src="services.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
